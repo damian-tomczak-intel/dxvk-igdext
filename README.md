@@ -93,8 +93,8 @@ against either one depending on which version of Intel's SDK they linked:
 
 Both generations exist side by side so either kind of game finds what it's
 looking for. D3D11 entries actually forward to DXVK; D3D12 entries are
-inert stubs (`GetSupportedVersions` and `CreateDeviceExtensionContext` always
-fail) kept only because `igdext.lib`'s loader requires the export to
+inert stubs (`GetSupportedVersions` reports zero, `CreateDeviceExtensionContext`
+always fails) kept only because `igdext.lib`'s loader requires the export to
 exist at all. The one exception is `_INTC_D3D12_SetApplicationInfo`, which
 doesn't take an extension context: it forwards the game's application/engine
 info to the native Vulkan driver through `igdext_unix` (not supported on

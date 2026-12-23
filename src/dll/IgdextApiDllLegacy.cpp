@@ -193,11 +193,9 @@ HRESULT D3D12GetSupportedVersions(
         return result;
     }
 
-    // No D3D12 extensions are implemented. Report a failure rather than S_OK with zero
-    // versions: games take S_OK as at least one supported version and read past the empty table.
     *supportedExtVersionsCount = 0;
 
-    return E_NOINTERFACE;
+    return S_OK;
 }
 
 HRESULT D3D12CreateDeviceExtensionContext(

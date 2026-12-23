@@ -151,11 +151,9 @@ HRESULT _INTC_D3D12_GetSupportedVersions(
         return result;
     }
 
-    // No D3D12 extensions are implemented. Report a failure rather than S_OK with zero
-    // versions: games take S_OK as at least one supported version and read past the empty table.
     *pSupportedExtVersionsCount = 0;
 
-    return E_NOINTERFACE;
+    return S_OK;
 }
 
 HRESULT D3D12GetSupportedVersions2(
@@ -168,11 +166,11 @@ HRESULT D3D12GetSupportedVersions2(
         return E_INVALIDARG;
     }
 
-    // D3D12 extensions are not implemented in this repo - report zero supported
-    // versions with a failure, matching _INTC_D3D12_GetSupportedVersions above.
+    // D3D12 extensions are not implemented in this repo - always report zero
+    // supported versions, matching _INTC_D3D12_GetSupportedVersions above.
     *pSupportedExtVersionsCount = 0;
 
-    return E_NOINTERFACE;
+    return S_OK;
 }
 
 HRESULT _INTC_D3D12_SetApplicationInfo(
